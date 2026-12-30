@@ -2,6 +2,13 @@
 
 Answer in any order, in a few words. Nothing below is shown on the site as fact until you confirm it.
 
+## Answered by Midlaj, 2026-12-30
+- Roots, BizBook and TrustCore agreed to be named. "Team N or Yas Clinic" was also ticked; which of the two (or both) is still open.
+- Roots, BizBook and TrustCore were paid client work. "Tayoki or Wedeazy" was also ticked; which one is still open.
+- Role: worked alone on all six projects that have a page.
+- Traveezy stays, marked offline.
+- The project card links and the six project pages stay as they are. No more UI or UX edits, so the role and the TrustCore "Client work" label are **not** shown on the site yet.
+
 ## Every project page
 1. May I name this client publicly, and was it paid work?
 2. What was your exact role: alone, or with whom?
