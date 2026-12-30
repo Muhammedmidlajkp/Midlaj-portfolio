@@ -8,6 +8,10 @@ const NOT_TECH = ['Client Project', 'Responsive Design'];
 const techOf = (project) => project.tags.filter((t) => !NOT_TECH.includes(t));
 const isClient = (project) => project.tags.includes('Client Project');
 
+// A project with its own page leads there; the live site is the second link.
+const liveLink = (project) => ({ href: project.link, target: '_blank', rel: 'noopener noreferrer' });
+const mainLink = (project) => (project.page ? { href: `/work/${project.id}` } : liveLink(project));
+
 const NewTab = ({ title }) => (
   <span className="visually-hidden"> {title} (opens in a new tab)</span>
 );
@@ -35,17 +39,15 @@ const Projects = () => {
             key={project.id}
             id={`project-${project.id}`}
             className="feature"
-            data-cursor={project.link ? 'View' : undefined}
+            data-cursor={project.page || project.link ? 'View' : undefined}
           >
             {/* the image repeats the title link, so it is skipped by keyboard
                 and assistive tech; its alt text still gives crawlers and image
                 search a description. Without a live link it is just a picture. */}
-            {project.link ? (
+            {project.page || project.link ? (
               <a
                 className="feature-media"
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...mainLink(project)}
                 tabIndex={-1}
                 aria-hidden="true"
               >
@@ -72,13 +74,13 @@ const Projects = () => {
               <h3 className="feature-title">{project.title}</h3>
               <p className="feature-desc">{project.desc}</p>
               <p className="feature-tech">{techOf(project).join(', ')}</p>
+              {project.page && (
+                <a className="feature-link feature-main" {...mainLink(project)}>
+                  How I built {project.title}
+                </a>
+              )}
               {project.link ? (
-                <a
-                  className="feature-link"
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a className={`feature-link${project.page ? '' : ' feature-main'}`} {...liveLink(project)}>
                   View live site
                   <ArrowOut />
                   <NewTab title={project.title} />
@@ -91,22 +93,26 @@ const Projects = () => {
         ))}
       </div>
 
-      <div className="paper">
+      <div className="paper" data-hide-fab>
       <h3 className="index-title">More projects</h3>
       <ul className="index">
         {rest.map((project) => (
           <li key={project.id} id={`project-${project.id}`}>
-            <a className="row" href={project.link} target="_blank" rel="noopener noreferrer" data-cursor="Open">
+            <a className="row" {...mainLink(project)} data-cursor="Open">
               <span className="row-name">
                 <span className="row-title">{project.title}</span>
                 {isClient(project) && <span className="row-kind">Client work</span>}
               </span>
               <span className="row-desc">{project.desc}</span>
               <span className="row-tech">{techOf(project).join(', ')}</span>
-              <span className="row-go">
-                <ArrowOut />
-              </span>
-              <NewTab title={project.title} />
+              {!project.page && (
+                <>
+                  <span className="row-go">
+                    <ArrowOut />
+                  </span>
+                  <NewTab title={project.title} />
+                </>
+              )}
             </a>
           </li>
         ))}

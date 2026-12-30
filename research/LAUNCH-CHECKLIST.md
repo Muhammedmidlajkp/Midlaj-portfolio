@@ -1,23 +1,33 @@
 # Launch checklist (steps only Midlaj can do)
 
 ## Before launch
-- [ ] Buy or connect a custom domain in Vercel, then set `VITE_SITE_URL` to it (Vercel env + `.env`) and redeploy. Canonical, Open Graph, JSON-LD, sitemap and robots all follow it.
-- [ ] Submit `/sitemap.xml` in Google Search Console (add the property, verify, Sitemaps, submit). Do the same in Bing Webmaster Tools.
-- [ ] Turn on Web Analytics and Speed Insights in the Vercel dashboard, then set `VITE_ENABLE_INSIGHTS=1` and redeploy.
-- [ ] Replace the LinkedIn and Instagram links in `src/data/site.js` if they are not yours, and tell us which profiles to list in the JSON-LD `sameAs`.
+- [ ] Answer [QUESTIONS-FOR-MIDLAJ.md](QUESTIONS-FOR-MIDLAJ.md). Client permission comes first.
+- [ ] Open the Vercel preview of the branch and look at every page, then merge.
+- [ ] On the preview, check one page's headers: `Content-Security-Policy` is there and the browser console shows no errors.
+- [ ] Make the CI checks required for `main` (GitHub, Settings, Branches).
+- [ ] Buy or connect a custom domain in Vercel, then set `VITE_SITE_URL` to it in Vercel and redeploy. Canonical links, share images, JSON-LD, sitemap and robots all follow it.
+- [ ] Choose analytics (below).
 
-## Content only you can supply (`grep -rn TODO-MIDLAJ src`)
-- Traveezy live URL (the old domain traveezy.online has expired) or keep it without a link.
-- A real portrait without a watermark.
-- Whether "10+ happy clients" and "1.5 years" are accurate.
-- Your role and credits on Weddesy, Nizan Tech and client projects; permission to name clients.
-- Per project: the problem, the outcome, launch date.
-- Short About bio (about 40 words) and the contact invitation line.
-- Screenshots for BizBook, Nizan Tech and AI Voice Agent.
-- Testimonials, services, price band, CV PDF and timeline, reply-time promise (only if true).
-- Your city, for local SEO.
+## Right after launch
+- [ ] Google Search Console: add the property, verify, submit `/sitemap.xml`, and request indexing for the home page.
+- [ ] Bing Webmaster Tools: import the property from Search Console.
+- [ ] Run Google's Rich Results Test on the home page and one project page.
+- [ ] Link to the site from your GitHub profile, LinkedIn and Instagram. A new site with no links to it is slow to be found.
+- [ ] Open the site on a real iPhone and a real Android phone and scroll every page.
 
-## After launch
-- [ ] Open the live site on a real iPhone and a real Android phone and scroll the whole page.
-- [ ] Submit to Awwwards once the content gaps above are filled.
-- [ ] Re-run Lighthouse on the custom domain.
+## Analytics: pick one
+| Option | You learn | Privacy | Work |
+|---|---|---|---|
+| Vercel Analytics (already in the code, off) | visits, referrers, countries, real speed | no cookies | switch on in Vercel, set `VITE_ENABLE_INSIGHTS=1`, redeploy. Covers the home page only |
+| Search Console alone | search terms, clicks, indexing | nothing runs on your site | none beyond the step above |
+| Google Analytics | the most detail | cookies; needs a consent banner for EU and UK visitors | new script, CSP change, banner |
+
+Suggested: Search Console plus Vercel Analytics.
+
+## Error monitoring: pick one
+| Option | Privacy | Trade-off |
+|---|---|---|
+| None for now | nothing collected | you hear about errors from visitors; CI catches the common ones |
+| Sentry | sends browser details and page address to Sentry | about 25 KB or more of extra JavaScript, over the current 70 KB limit |
+
+Suggested: none. The project pages have no JavaScript to fail, and the home page is fully readable if its script does.

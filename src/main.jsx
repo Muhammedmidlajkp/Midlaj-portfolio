@@ -22,7 +22,10 @@ if (root.hasChildNodes()) {
 }
 
 // Smooth scroll and scroll-driven motion arrive after the page is idle, in a
-// chunk of their own, so they never compete with first paint.
+// chunk of their own, so they never compete with first paint. Visitors who
+// prefer reduced motion never download it.
 const loadMotion = () => import('./motion/index.js').then((m) => m.default())
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 600))
-window.addEventListener('load', () => idle(loadMotion, { timeout: 2000 }), { once: true })
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  window.addEventListener('load', () => idle(loadMotion, { timeout: 2000 }), { once: true })
+}

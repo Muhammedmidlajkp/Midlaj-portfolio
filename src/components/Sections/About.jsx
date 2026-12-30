@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { skillGroups } from '../../data/skillsData';
 import { projects } from '../../data/projectsData';
+import { img } from '../../lib/img';
 import './About.css';
 
 // Counts up to its value once, the first time it is mostly on screen.
@@ -8,7 +9,6 @@ import './About.css';
 // IntersectionObserver, or before it runs, the final figure is what shows.
 const CountUp = ({ value }) => {
   const ref = useRef(null);
-  const [text, setText] = useState(value);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -18,6 +18,7 @@ const CountUp = ({ value }) => {
     const target = parseFloat(match[1]);
     const decimals = (match[1].split('.')[1] || '').length;
     const suffix = match[2];
+    const el = ref.current;
     let frame = 0;
 
     const observer = new IntersectionObserver(
@@ -28,14 +29,15 @@ const CountUp = ({ value }) => {
         const tick = (now) => {
           const p = Math.min(1, (now - start) / 1200);
           const eased = 1 - Math.pow(1 - p, 3); // ease-out cubic
-          setText(p < 1 ? (target * eased).toFixed(decimals) + suffix : value);
+          // written straight to the node: no React render per frame
+          el.textContent = p < 1 ? (target * eased).toFixed(decimals) + suffix : value;
           if (p < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
       },
       { threshold: 0.6 }
     );
-    observer.observe(ref.current);
+    observer.observe(el);
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
@@ -44,7 +46,7 @@ const CountUp = ({ value }) => {
 
   return (
     <dd ref={ref} className="stat-number">
-      {text}
+      {value}
     </dd>
   );
 };
@@ -52,7 +54,8 @@ const CountUp = ({ value }) => {
 const STATS = [
   { value: '1.5', label: 'Years of experience' },
   { value: String(projects.filter((p) => p.featured).length), label: 'Featured projects' },
-  { value: '10+', label: 'Happy clients' },
+  // TODO-MIDLAJ: "10+ happy clients" was removed (2026-12-30) because nothing on the site
+  // supports it. Put it back with the real number if you can show it.
   { value: '3', label: 'Live client sites' },
 ];
 
@@ -64,11 +67,11 @@ const About = () => {
           <picture>
             <source
               type="image/webp"
-              srcSet="/img/profile-480.webp?v=2 480w, /img/profile-800.webp?v=2 800w"
+              srcSet={`${img('profile', '480.webp')} 480w, ${img('profile', '800.webp')} 800w`}
               sizes="(min-width: 900px) 480px, (min-width: 700px) 42vw, min(320px, 100vw)"
             />
             <img
-              src="/img/profile-800.jpg?v=2"
+              src={img('profile', '800.jpg')}
               alt="Portrait of Muhammed Midlaj"
               width="800"
               height="1000"
@@ -88,7 +91,7 @@ const About = () => {
             and beauty.
           </p>
           <p className="about-text">
-            When I'm not coding, I'm exploring design systems, contributing to open source, or
+            When I'm not coding, I'm exploring design systems or
             brewing the perfect cup of coffee.
           </p>
 

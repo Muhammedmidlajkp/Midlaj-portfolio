@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { site } from '../../data/site';
+import { img } from '../../lib/img';
 import './Hero.css';
 
 const HEADLINE = 'One developer, from the first sketch to the deployed server.';
@@ -10,8 +11,8 @@ const HEADLINE = 'One developer, from the first sketch to the deployed server.';
 const Thumb = ({ name }) => (
   <img
     className="hero-thumb"
-    src={`/img/${name}-thumb-320.webp`}
-    srcSet={`/img/${name}-thumb-160.webp 160w, /img/${name}-thumb-320.webp 320w`}
+    src={img(name, 'thumb-320.webp')}
+    srcSet={`${img(name, 'thumb-160.webp')} 160w, ${img(name, 'thumb-320.webp')} 320w`}
     sizes="(min-width: 1200px) 190px, 90px"
     width="320"
     height="200"

@@ -138,7 +138,8 @@ html {
   /* anchors land clear of the fixed header; no grey flash on tap */
   scroll-padding-top: 96px;
   -webkit-tap-highlight-color: transparent;
-  scroll-behavior: smooth;
+  /* no scroll-behavior here: a native smooth scroll to #hash is cut off when
+     Lenis starts, which left visitors at the top of the page */
   /* overflow-x here (not on body) — body with overflow:hidden creates a
      compositing boundary that breaks backdrop-filter on fixed children */
   overflow-x: hidden;
@@ -235,6 +236,13 @@ body::before {
   outline-offset: 3px;
 }
 
+/* sections receive focus from script after an in-page link; the ring belongs
+   on controls, not around half the page */
+section:focus,
+main:focus {
+  outline: none;
+}
+
 /* BUTTONS — pill-shaped, flat lime, no glow. Hover lifts, press sinks. */
 .btn-primary {
   display: inline-flex;
@@ -253,19 +261,21 @@ body::before {
   letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
+  /* --mx and --my are set by the magnetic effect in src/motion */
+  transform: translate(var(--mx, 0px), var(--my, 0px));
   transition: transform var(--d-2) var(--ease-out), background-color var(--d-1);
 }
 
 @media (hover: hover) {
   .btn-primary:hover {
-    transform: translateY(-2px);
+    transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px));
     background: #d6fb69;
   }
 }
 
 /* press: every control answers the finger or click */
 .btn-primary:active {
-  transform: translateY(0) scale(0.97);
+  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(0.97);
   transition-duration: 80ms;
 }
 
@@ -299,7 +309,7 @@ body::before {
 }
 
 /* REDUCED MOTION — neutralize non-essential motion (WCAG 2.3.3 / 2.2.2).
-   Covers the marquee, scan-line, pulses, reveal transforms, and smooth scroll. */
+   Covers CSS animation and transitions; the scripted layer is not loaded. */
 @media (prefers-reduced-motion: reduce) {
 
   *,
@@ -308,10 +318,6 @@ body::before {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-
-  html {
-    scroll-behavior: auto;
   }
 }
 /* SCROLL-LINKED REVEALS — native CSS, no library, no JavaScript.
@@ -324,7 +330,6 @@ body::before {
     html:not(.motion-js) .section-title,
     html:not(.motion-js) .contact-title,
     html:not(.motion-js) .contact-sub,
-    html:not(.motion-js) .about-photo,
     html:not(.motion-js) .stat,
     html:not(.motion-js) .ledger-row,
     html:not(.motion-js) .feature-body,
@@ -382,21 +387,12 @@ body::before {
   }
 }
 
-/* LENIS: smooth scrolling owned by script, so the native smooth-scroll steps aside */
-html.has-lenis {
-  scroll-behavior: auto;
-}
-
 html.lenis-stopped {
   overflow: hidden;
 }
 
-/* parallax: the screenshot is a touch taller than its frame so it can drift */
-html.motion-js .feature-media {
-  overflow: hidden;
-}
-
+/* parallax: GSAP owns the transform, so CSS must not also ease it */
 html.motion-js .feature-media img {
-  scale: 1.1;
+  transition: none;
   will-change: transform;
 }
