@@ -71,7 +71,7 @@ const About = () => {
               src="/img/profile-800.jpg"
               alt="Portrait of Muhammed Midlaj"
               width="800"
-              height="1067"
+              height="1000"
               loading="lazy"
               decoding="async"
             />
