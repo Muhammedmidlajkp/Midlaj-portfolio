@@ -65,7 +65,10 @@ export default function initMotion() {
             gsap.to(target, { ...to, ease: motion.ease, clearProps: 'all' });
           });
         },
-        { rootMargin: '0px 0px -10% 0px' }
+        // The top margin makes everything above the viewport count as reached: a
+        // fast scroll or a jump can pass an element between two frames, and it
+        // must not stay hidden.
+        { rootMargin: '1000000px 0px -10% 0px' }
       );
       waiting.forEach((el) => observer.observe(el));
       cleanups.push(() => observer.disconnect());

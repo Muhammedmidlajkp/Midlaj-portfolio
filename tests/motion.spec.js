@@ -62,15 +62,8 @@ test('V2-03: content already on screen never disappears when motion starts', asy
   expect(await page.evaluate(() => window.lowest)).toBeGreaterThan(0.95);
 });
 
-test('reveals finish: nothing stays hidden after reading the whole page', async ({ page }) => {
-  await page.goto('/');
-  await ready(page);
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (let y = 0; y < height; y += 500) {
-    await page.evaluate((v) => window.scrollTo({ top: v, behavior: 'instant' }), y);
-    await page.waitForTimeout(60);
-  }
-  await expect
+const expectNothingHidden = (page) =>
+  expect
     .poll(() =>
       page.evaluate(
         () =>
@@ -82,6 +75,23 @@ test('reveals finish: nothing stays hidden after reading the whole page', async 
       )
     )
     .toBe(0);
+
+test('reveals finish: nothing stays hidden after reading the whole page', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += 500) {
+    await page.evaluate((v) => window.scrollTo({ top: v, behavior: 'instant' }), y);
+    await page.waitForTimeout(60);
+  }
+  await expectNothingHidden(page);
+});
+
+test('a jump to the end of the page leaves nothing hidden above', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expectNothingHidden(page);
 });
 
 test('V2-09: screenshots always cover their frame', async ({ page }) => {
