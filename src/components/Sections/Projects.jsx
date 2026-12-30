@@ -91,7 +91,7 @@ const Projects = () => {
         ))}
       </div>
 
-      <div className="paper">
+      <div className="paper" data-hide-fab>
       <h3 className="index-title">More projects</h3>
       <ul className="index">
         {rest.map((project) => (

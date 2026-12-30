@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { skillGroups } from '../../data/skillsData';
 import { projects } from '../../data/projectsData';
 import './About.css';
@@ -8,7 +8,6 @@ import './About.css';
 // IntersectionObserver, or before it runs, the final figure is what shows.
 const CountUp = ({ value }) => {
   const ref = useRef(null);
-  const [text, setText] = useState(value);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -18,6 +17,7 @@ const CountUp = ({ value }) => {
     const target = parseFloat(match[1]);
     const decimals = (match[1].split('.')[1] || '').length;
     const suffix = match[2];
+    const el = ref.current;
     let frame = 0;
 
     const observer = new IntersectionObserver(
@@ -28,14 +28,15 @@ const CountUp = ({ value }) => {
         const tick = (now) => {
           const p = Math.min(1, (now - start) / 1200);
           const eased = 1 - Math.pow(1 - p, 3); // ease-out cubic
-          setText(p < 1 ? (target * eased).toFixed(decimals) + suffix : value);
+          // written straight to the node: no React render per frame
+          el.textContent = p < 1 ? (target * eased).toFixed(decimals) + suffix : value;
           if (p < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
       },
       { threshold: 0.6 }
     );
-    observer.observe(ref.current);
+    observer.observe(el);
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
@@ -44,7 +45,7 @@ const CountUp = ({ value }) => {
 
   return (
     <dd ref={ref} className="stat-number">
-      {text}
+      {value}
     </dd>
   );
 };

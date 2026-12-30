@@ -197,6 +197,12 @@
 
 /* ---- tablet and phone ---- */
 @media (max-width: 900px) {
+  /* phones show the whole description */
+  .row-desc {
+    display: block;
+    overflow: visible;
+  }
+
   .feature {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -231,6 +237,11 @@
 
 /* every other feature flips sides, so the list stops reading as one repeated row */
 @media (min-width: 901px) {
+  /* keep text clear of the floating WhatsApp button */
+  .feature:nth-child(odd) .feature-body {
+    padding-right: 48px;
+  }
+
   .feature:nth-child(even) .feature-media {
     grid-column: 6 / span 7;
     grid-row: 1;

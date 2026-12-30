@@ -62,7 +62,7 @@ const graph = {
     },
     ...projects.map((p) => ({
       '@type': 'CreativeWork',
-      '@id': `${SITE_URL}/#${p.id}`,
+      '@id': `${SITE_URL}/#project-${p.id}`,
       name: p.title,
       description: p.desc,
       creator: { '@id': `${SITE_URL}/#person` },
