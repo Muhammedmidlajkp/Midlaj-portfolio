@@ -5,6 +5,7 @@ const baseURL = process.env.BASE_URL || 'http://localhost:4321';
 
 export default defineConfig({
   testDir: 'tests',
+  fullyParallel: true,
   timeout: 45_000,
   expect: { timeout: 10_000 },
   workers: process.env.CI ? 2 : 3,

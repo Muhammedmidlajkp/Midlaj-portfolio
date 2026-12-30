@@ -1,4 +1,5 @@
 // image: basename of the responsive set in public/img (see scripts/img.mjs).
+// page: true when the project has its own page at /work/<id> (src/data/caseStudies.js).
 // featured: shown large at the top of Projects; the rest appear in the index list.
 // widths lists the generated sizes (WebP, plus AVIF when avif is true); the largest
 // also exists as JPEG. Regenerate variants with: node scripts/make-variants.mjs
@@ -6,7 +7,8 @@ export const projects = [
   {
     id: 'weddesy',
     featured: true,
-    title: "Weddesy",
+    // the live product now calls itself Wedeazy; the address still says weddesy
+    title: "Wedeazy",
     desc: "An AI-powered wedding planning platform for Kochi that connects couples with services, consultations and specialists, with a guest mode and a story-first onboarding.",
     tags: ["Flutter", "Dart", "Web App", "AI"],
     image: { name: 'weddesy', widths: [480, 640, 960, 1280], avif: true, width: 1280, height: 800 },
@@ -16,13 +18,14 @@ export const projects = [
     id: 'tayoki',
     featured: true,
     title: "Tayoki",
-    desc: "A kids' denim fashion storefront with a Seoul-inspired design, product collections with discounts, wishlist and cart, and a newsletter club, built as the customer-facing side of the shop.",
+    desc: "A storefront for a Korean-inspired knitwear label: T-shirts and polos, a wishlist and cart, a page section on fabric weight and knit gauge, and a newsletter club.",
     tags: ["React", "CSS", "E-commerce", "Responsive Design"],
     image: { name: 'tayoki', widths: [480, 640, 960, 1280], avif: true, width: 1280, height: 800 },
     link: "https://muhammedmidlajkp.github.io/tayoki-userside/",
   },
   {
     id: 'roots-business',
+    page: true,
     featured: true,
     title: "Roots Business",
     desc: "A premium business website for a Bangalore apparel and denim manufacturer, showcasing its nine-stage production process, product categories and an enquiry form for brands.",
@@ -32,6 +35,7 @@ export const projects = [
   },
   {
     id: 'bizbook-consultancy',
+    page: true,
     title: "BizBook Consultancy",
     desc: "A corporate website for an Abu Dhabi accounting, tax and business consultancy, with service pages, process and industry sections, FAQs and consultation booking.",
     tags: ["HTML", "CSS", "JavaScript", "Responsive Design", "Client Project"],
@@ -40,9 +44,10 @@ export const projects = [
   },
   {
     id: 'traveezy',
+    page: true,
     featured: true,
     title: "Traveezy",
-    desc: "A full-stack travel platform featuring AI-powered itineraries, seamless Google OAuth authentication, secure Razorpay integration, and real-time interactions.",
+    desc: "A full-stack travel platform with AI trip plans, Google sign-in, Razorpay payments for bookings, and an admin area for places, bookings and users.",
     tags: ["Node.js", "Express", "MongoDB", "EJS", "Razorpay", "REST APIs"],
     image: { name: 'traveezy', widths: [480, 640, 960, 1024], avif: true, width: 1024, height: 459 },
     // TODO-MIDLAJ: traveezy.online has an expired domain (checked 2026-11-20), so no live
@@ -50,19 +55,21 @@ export const projects = [
   },
   {
     id: 'trustcore',
+    page: true,
     featured: true,
     title: "TrustCore Contracting",
-    desc: "A professional corporate website for a UAE-based facility management company, featuring service showcases, industry pages, civil defense compliance highlights, and 24/7 emergency response information.",
-    tags: ["React", "Vite", "CSS", "Responsive Design"],
+    desc: "A corporate website for a building maintenance and facility management company in Abu Dhabi, with separate pages for its services and the industries it serves.",
+    tags: ["HTML", "Tailwind CSS", "JavaScript", "Responsive Design"],
     image: { name: 'trustcore', widths: [480, 640, 960, 1280], avif: true, width: 1280, height: 608 },
     link: "https://www.trustcorecontracting.ae/",
   },
   {
     id: 'yas-clinic',
+    page: true,
     featured: true,
     title: "Yas Clinic HSCT Protocol System",
     desc: "A prototype protocol management system for a stem cell transplant (HSCT) clinic, with a workspace home, protocol library, builder, review workflow and documents.",
-    tags: ["Prototype", "Web App", "Healthcare"],
+    tags: ["React", "Prototype", "Healthcare"],
     image: { name: 'yasclinic', widths: [480, 640, 960, 1280], avif: true, width: 1280, height: 800 },
     link: "https://muhammedmidlajkp.github.io/Yas-Clinic-HSCT-Prototype/",
   },
@@ -70,16 +77,17 @@ export const projects = [
     id: 'makeovers',
     featured: true,
     title: "Team N Makeovers",
-    desc: "A luxury bridal beauty website for a South Asian makeup and hairstyling studio, featuring service packages, portfolio galleries, and online booking for weddings and events.",
-    tags: ["React", "Vite", "CSS", "Responsive Design"],
+    desc: "A luxury bridal beauty website for a South Asian makeup and hairstyling studio, with service packages, portfolio galleries and a booking enquiry form that asks for the wedding date.",
+    tags: ["HTML", "Tailwind CSS", "JavaScript", "Responsive Design"],
     image: { name: 'makeovers', widths: [480, 640, 960, 1280], avif: true, width: 1280, height: 608 },
     link: "https://team-n-makeovers.vercel.app/",
   },
   {
     id: 'nizan-tech',
+    page: true,
     title: "Nizan Tech",
-    desc: "A real-time project tracking application featuring sprint management, daily task planning, employee productivity monitoring, and WebSocket-based activity logging.",
-    tags: ["React", "Node.js", "Express", "MongoDB", "Socket.io"],
+    desc: "A team tracker for sprints and working hours: employees log their day in time blocks, and admins see new entries the moment they are saved.",
+    tags: ["JavaScript", "Node.js", "Express", "MongoDB", "Socket.io"],
     image: null,
     link: "https://nizan-tech.vercel.app/",
   },

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { skillGroups } from '../../data/skillsData';
 import { projects } from '../../data/projectsData';
+import { img } from '../../lib/img';
 import './About.css';
 
 // Counts up to its value once, the first time it is mostly on screen.
@@ -53,7 +54,8 @@ const CountUp = ({ value }) => {
 const STATS = [
   { value: '1.5', label: 'Years of experience' },
   { value: String(projects.filter((p) => p.featured).length), label: 'Featured projects' },
-  { value: '10+', label: 'Happy clients' },
+  // TODO-MIDLAJ: "10+ happy clients" was removed (2026-12-30) because nothing on the site
+  // supports it. Put it back with the real number if you can show it.
   { value: '3', label: 'Live client sites' },
 ];
 
@@ -65,11 +67,11 @@ const About = () => {
           <picture>
             <source
               type="image/webp"
-              srcSet="/img/profile-480.webp?v=2 480w, /img/profile-800.webp?v=2 800w"
+              srcSet={`${img('profile', '480.webp')} 480w, ${img('profile', '800.webp')} 800w`}
               sizes="(min-width: 900px) 480px, (min-width: 700px) 42vw, min(320px, 100vw)"
             />
             <img
-              src="/img/profile-800.jpg?v=2"
+              src={img('profile', '800.jpg')}
               alt="Portrait of Muhammed Midlaj"
               width="800"
               height="1000"
@@ -89,7 +91,7 @@ const About = () => {
             and beauty.
           </p>
           <p className="about-text">
-            When I'm not coding, I'm exploring design systems, contributing to open source, or
+            When I'm not coding, I'm exploring design systems or
             brewing the perfect cup of coffee.
           </p>
 

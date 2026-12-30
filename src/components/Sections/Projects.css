@@ -253,12 +253,13 @@
   }
 }
 
-/* the whole feature is one target: the visible link stretches over it */
+/* the whole feature is one target: its main link stretches over it, and a
+   second link (the live site) stays on top */
 .feature {
   position: relative;
 }
 
-.feature-link::after {
+.feature-main::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -348,4 +349,9 @@
 
 .feature-link {
   min-height: 44px;
+}
+
+.feature-link:not(.feature-main) {
+  position: relative;
+  z-index: 1;
 }
