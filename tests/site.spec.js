@@ -27,15 +27,17 @@ for (const path of PAGES) {
     expect(response.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
     await scrollThrough(page);
+    // images hidden at this size are skipped: the browser rightly never fetches them
     await expect
-      .poll(() => page.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).map((i) => i.currentSrc || i.src)))
+      .poll(() => page.evaluate(() => [...document.images].filter((i) => i.getClientRects().length && (!i.complete || !i.naturalWidth)).map((i) => i.currentSrc || i.src)))
       .toEqual([]);
 
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
 
     await page.setViewportSize({ width: 320, height: 640 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    // polled: the width is only meaningful once the resize has settled
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
     expect(errors).toEqual([]);
   });
 }

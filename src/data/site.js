@@ -1,5 +1,5 @@
-// Single source of truth for contact details and social links
-// (index.html's JSON-LD mirrors these — keep them in sync).
+// Single source of truth for contact details and social links. The JSON-LD is
+// generated from this file at build time.
 export const site = {
   name: 'Muhammed Midlaj',
   role: 'MERN Stack Developer',

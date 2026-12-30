@@ -11,7 +11,9 @@
     "icons": "node scripts/make-icons.mjs",
     "test": "playwright test",
     "serve": "node scripts/serve.mjs",
-    "og": "node scripts/make-og.mjs"
+    "og": "node scripts/make-og.mjs",
+    "budgets": "node scripts/budgets.mjs",
+    "links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -28,10 +30,12 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.5.0",
+    "lighthouse": "^13.9.1",
     "sharp": "^0.35.5",
     "vite": "^8.0.9"
   },
