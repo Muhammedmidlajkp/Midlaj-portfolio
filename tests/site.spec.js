@@ -7,12 +7,18 @@ import { phone, ready } from './helpers';
 const PROJECT_PAGES = projects.filter((p) => p.page).map((p) => `/work/${p.id}`);
 const PAGES = ['/', ...PROJECT_PAGES];
 
-const scrollThrough = (page) =>
+// Stops at every image that is shown at this size, as a reader would, and lists
+// the ones that do not load. Images hidden at this size are skipped: the browser
+// rightly never fetches them.
+const brokenImages = (page) =>
   page.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
-      window.scrollTo({ top: y, behavior: 'instant' });
-      await new Promise((r) => setTimeout(r, 40));
+    const broken = [];
+    for (const img of [...document.images].filter((i) => i.getClientRects().length)) {
+      img.scrollIntoView({ block: 'center', behavior: 'instant' });
+      for (let i = 0; i < 80 && !(img.complete && img.naturalWidth); i++) await new Promise((r) => setTimeout(r, 100));
+      if (!img.naturalWidth) broken.push(img.currentSrc || img.src);
     }
+    return broken;
   });
 
 for (const path of PAGES) {
@@ -26,11 +32,7 @@ for (const path of PAGES) {
     const response = await page.goto(path);
     expect(response.status()).toBe(200);
     await expect(page.locator('h1')).toHaveCount(1);
-    await scrollThrough(page);
-    // images hidden at this size are skipped: the browser rightly never fetches them
-    await expect
-      .poll(() => page.evaluate(() => [...document.images].filter((i) => i.getClientRects().length && (!i.complete || !i.naturalWidth)).map((i) => i.currentSrc || i.src)))
-      .toEqual([]);
+    expect(await brokenImages(page)).toEqual([]);
 
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);

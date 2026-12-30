@@ -27,7 +27,12 @@ for (const file of await readdir('dist/assets')) {
 
 const base = process.env.BASE_URL || 'http://localhost:4399';
 const server = process.env.BASE_URL ? null : spawn('node', ['scripts/serve.mjs', '4399']);
-if (server) await new Promise((r) => server.stdout.once('data', r));
+if (server) {
+  await new Promise((resolve, reject) => {
+    server.stdout.once('data', resolve);
+    server.once('exit', () => reject(new Error('budgets: could not start the server; is port 4399 already in use?')));
+  });
+}
 
 try {
   for (const page of onlyPage ? [onlyPage] : PAGES) {
