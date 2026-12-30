@@ -64,11 +64,11 @@ const About = () => {
           <picture>
             <source
               type="image/webp"
-              srcSet="/img/profile-480.webp 480w, /img/profile-800.webp 800w"
+              srcSet="/img/profile-480.webp?v=2 480w, /img/profile-800.webp?v=2 800w"
               sizes="(min-width: 900px) 480px, (min-width: 700px) 42vw, min(320px, 100vw)"
             />
             <img
-              src="/img/profile-800.jpg"
+              src="/img/profile-800.jpg?v=2"
               alt="Portrait of Muhammed Midlaj"
               width="800"
               height="1000"
