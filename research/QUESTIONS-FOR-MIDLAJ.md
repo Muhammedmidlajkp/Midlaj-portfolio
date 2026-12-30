@@ -3,7 +3,7 @@
 Answer in any order, in a few words. Nothing below is shown on the site as fact until you confirm it.
 
 ## Answered by Midlaj, 2026-12-30
-- Roots, BizBook and TrustCore agreed to be named. "Team N or Yas Clinic" was also ticked; which of the two (or both) is still open.
+- Roots, BizBook, TrustCore, Team N Makeovers and Yas Clinic all agreed to be named and shown.
 - Roots, BizBook and TrustCore were paid client work. "Tayoki or Wedeazy" was also ticked; which one is still open.
 - Role: worked alone on all six projects that have a page.
 - Traveezy stays, marked offline.
