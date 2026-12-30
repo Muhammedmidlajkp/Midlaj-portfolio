@@ -29,7 +29,7 @@ export default defineConfig([
   },
   {
     // build and tooling scripts run in Node, not the browser
-    files: ['scripts/**/*.{js,mjs}', 'vite.config.js'],
-    languageOptions: { globals: globals.node },
+    files: ['scripts/**/*.{js,mjs}', 'tests/**/*.js', '*.config.js'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ])
